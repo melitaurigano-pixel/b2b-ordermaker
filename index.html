@@ -1,1 +1,704 @@
+```html
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>WasteMagic AI — ლიფტის დამცავი საფარების პრეზენტაცია</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Georgian & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Georgian"', '"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"Plus Jakarta Sans"', 'monospace'],
+                    },
+                    colors: {
+                        wmGreen: '#265c36',
+                        wmGreenLight: '#5a8f63',
+                        wmBlue: '#1e467a',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Strict overflow & mobile touch safety */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            margin: 0;
+            padding: 0;
+        }
+        button, [role="button"] {
+            pointer-events: auto !important;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .arch-grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .brand-title {
+            font-size: clamp(1.3rem, 4.8vw, 1.85rem);
+            line-height: 1.15;
+        }
+        .hero-title {
+            font-size: clamp(1.15rem, 4.2vw, 1.65rem);
+            line-height: 1.3;
+        }
+        .callout-card {
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+        }
+        .callout-card.is-active {
+            border-color: #265c36 !important;
+            background-color: #ecfdf5 !important;
+            box-shadow: 0 4px 12px rgba(38, 92, 54, 0.12);
+        }
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-clean {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                border-radius: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen py-3 px-2.5 sm:py-6 sm:px-5 lg:px-8">
 
+    <!-- Main Presentation Wrapper -->
+    <div class="w-full max-w-7xl mx-auto bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-slate-200 overflow-hidden print-clean">
+        
+        <!-- ================================================================= -->
+        <!-- 1. HEADER & PDF EXPORT BAR                                        -->
+        <!-- ================================================================= -->
+        <header class="border-b border-slate-200 bg-gradient-to-r from-slate-50 via-white to-emerald-50/50 px-4 py-4 sm:px-8 sm:py-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                
+                <!-- WasteMagic AI Logo & Brand Identity -->
+                <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                    <div class="flex-shrink-0 bg-white p-2 sm:p-2.5 rounded-2xl shadow-sm border border-slate-200">
+                        <svg class="w-14 h-8 sm:w-[76px] sm:h-[44px]" viewBox="0 0 190 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="WasteMagic AI Logo">
+                            <defs>
+                                <linearGradient id="wmLogoGrad" x1="10" y1="20" x2="180" y2="90" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#1d4477"/>
+                                    <stop offset="35%" stop-color="#4e8558"/>
+                                    <stop offset="70%" stop-color="#285d38"/>
+                                    <stop offset="100%" stop-color="#1c4274"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M 88 38 C 72 16, 44 12, 26 28 C 10 42, 10 72, 28 86 C 40 95, 48 64, 57 64 C 66 64, 72 95, 84 86 C 98 75, 114 34, 134 22 C 154 10, 178 26, 178 55 C 178 84, 152 98, 130 86 C 117 79, 108 66, 101 56" 
+                                  stroke="url(#wmLogoGrad)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M 88 38 C 72 16, 44 12, 26 28 C 10 42, 10 72, 28 86 C 40 95, 48 64, 57 64 C 66 64, 72 95, 84 86 C 98 75, 114 34, 134 22 C 154 10, 178 26, 178 55 C 178 84, 152 98, 130 86 C 117 79, 108 66, 101 56" 
+                                  stroke="#d9ead3" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+                            <circle cx="32" cy="24" r="2.2" fill="#e2f0d9"/>
+                            <circle cx="57" cy="64" r="2.2" fill="#e2f0d9"/>
+                            <circle cx="136" cy="21" r="2.2" fill="#e2f0d9"/>
+                            <circle cx="177" cy="55" r="2.2" fill="#e2f0d9"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="brand-title font-extrabold tracking-tight font-mono">
+                                <span class="text-[#265c36]">Waste</span><span class="text-[#5a8f63]">Magic</span> <span class="text-[#1e467a]">AI</span>
+                            </span>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-100 text-emerald-900 border border-emerald-200">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 flex-shrink-0"></span>
+                            <span>Upcycled Technical Protection • სამრეწველო დამცავი სისტემები</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Client Export Button (PDF / Print) -->
+                <div class="no-print flex items-center gap-2 self-start md:self-center">
+                    <button type="button" onclick="window.print()" class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-md transition-all">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        <span>PDF-ად შენახვა / ბეჭდვა</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. HERO TITLE & SUBTITLE -->
+            <div class="mt-4 pt-4 border-t border-slate-200/80">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-emerald-700 font-bold mb-1">
+                    CLIENT TECHNICAL PRESENTATION • CITY TOWER ELEVATOR CABIN
+                </div>
+                <h1 class="hero-title font-extrabold text-slate-900">
+                    ლიფტის დამცავი საფარების (შალითების) სამონტაჟო სქემა და დიზაინ-პრეზენტაცია
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 font-medium">
+                    უჟანგავი ფოლადის კაბინის (City Tower) უსაფრთხო დაცვა კედლების გახვრეტის გარეშე
+                </p>
+            </div>
+        </header>
+
+        <!-- ================================================================= -->
+        <!-- 3. TWO-COLUMN MAIN PRESENTATION (VISUALIZER + TECHNICAL SCHEME)   -->
+        <!-- ================================================================= -->
+        <main class="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+            
+            <!-- ============================================================= -->
+            <!-- LEFT / TOP: INTERACTIVE 3-COLOR ELEVATOR CABIN VISUALIZER     -->
+            <!-- ============================================================= -->
+            <section class="md:col-span-6 p-4 sm:p-6 lg:p-8 bg-white flex flex-col justify-between min-w-0">
+                <div>
+                    <div class="mb-4">
+                        <span class="inline-block text-[11px] font-mono font-bold uppercase tracking-wider text-blue-800 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200">
+                            01 / ინტერაქტიული 3-ფერიანი ვიზუალიზაცია
+                        </span>
+                        <h2 class="text-base sm:text-xl font-bold text-slate-900 mt-2">
+                            დალიანდაგებული შალითის ფერის არჩევა
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            დააჭირეთ სასურველ ფერს ლიფტის ინტერიერში სანახავად:
+                        </p>
+                    </div>
+
+                    <!-- 3 Large Touch-Friendly Color Selector Buttons (min-h-[48px]) -->
+                    <div class="grid grid-cols-3 gap-2 mb-4" role="group" aria-label="შალითის ფერის არჩევა">
+                        <button type="button" id="color-btn-green" onclick="selectCoverColor('green')" class="min-h-[48px] flex flex-col sm:flex-row items-center justify-center gap-1.5 px-2 py-2 rounded-xl text-xs font-bold border-2 border-[#265c36] bg-emerald-50 text-slate-900 shadow-sm transition-all">
+                            <span class="w-4 h-4 rounded-full bg-[#3d4f38] border border-black/30 flex-shrink-0"></span>
+                            <span class="text-center leading-tight">მუქი მწვანე</span>
+                        </button>
+                        <button type="button" id="color-btn-black" onclick="selectCoverColor('black')" class="min-h-[48px] flex flex-col sm:flex-row items-center justify-center gap-1.5 px-2 py-2 rounded-xl text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition-all">
+                            <span class="w-4 h-4 rounded-full bg-[#1e2226] border border-black/40 flex-shrink-0"></span>
+                            <span class="text-center leading-tight">მუქი შავი</span>
+                        </button>
+                        <button type="button" id="color-btn-gold" onclick="selectCoverColor('gold')" class="min-h-[48px] flex flex-col sm:flex-row items-center justify-center gap-1.5 px-2 py-2 rounded-xl text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition-all">
+                            <span class="w-4 h-4 rounded-full bg-[#b5945b] border border-black/30 flex-shrink-0"></span>
+                            <span class="text-center leading-tight">ოქროსფერი</span>
+                        </button>
+                    </div>
+
+                    <!-- Interactive SVG Elevator Cabin Mockup -->
+                    <div class="rounded-2xl border border-slate-200 bg-slate-100 p-3 sm:p-4 shadow-sm mb-4">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2.5">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span id="active-color-dot" class="w-3 h-3 rounded-full bg-[#3d4f38] flex-shrink-0"></span>
+                                <span id="active-color-label" class="text-xs sm:text-sm font-bold text-slate-900 truncate">
+                                    მუქი მწვანე (Dark Olive Green)
+                                </span>
+                            </div>
+                            <span id="active-color-code" class="text-[10px] sm:text-[11px] font-mono font-bold text-slate-600 bg-white px-2 py-0.5 rounded border border-slate-200">
+                                #3D4F38 • UPCYCLED QUILT
+                            </span>
+                        </div>
+
+                        <div class="w-full overflow-hidden rounded-xl border border-slate-300 shadow-inner bg-stone-200">
+                            <svg id="elevatorVisualizerSvg" viewBox="0 0 620 440" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <!-- Dynamic Side Wall Fabric Gradient -->
+                                    <linearGradient id="wallFabricGrad" x1="0" y1="0" x2="1" y2="0.4">
+                                        <stop id="wallStop1" offset="0%" stop-color="#2e3d2a"/>
+                                        <stop id="wallStop2" offset="50%" stop-color="#475c41"/>
+                                        <stop id="wallStop3" offset="100%" stop-color="#293625"/>
+                                    </linearGradient>
+
+                                    <!-- Dynamic Back Mirror Wall Fabric Gradient -->
+                                    <linearGradient id="backFabricGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop id="backStop1" offset="0%" stop-color="#354630"/>
+                                        <stop id="backStop2" offset="50%" stop-color="#4a6044"/>
+                                        <stop id="backStop3" offset="100%" stop-color="#2b3927"/>
+                                    </linearGradient>
+
+                                    <!-- Dynamic Door Jamb Bumper Gradient -->
+                                    <linearGradient id="jambFabricGrad" x1="0" y1="0" x2="1" y2="0">
+                                        <stop id="jambStop1" offset="0%" stop-color="#2b3827"/>
+                                        <stop id="jambStop2" offset="45%" stop-color="#4f6649"/>
+                                        <stop id="jambStop3" offset="100%" stop-color="#253121"/>
+                                    </linearGradient>
+
+                                    <!-- Diamond Quilted Stitch Pattern -->
+                                    <pattern id="cabinDiamondPattern" width="28" height="44" patternUnits="userSpaceOnUse">
+                                        <polygon points="14,2 26,22 14,42 2,22" fill="#ffffff" fill-opacity="0.05"/>
+                                        <path id="stitchDarkLine" d="M 14 0 L 28 22 L 14 44 L 0 22 Z" fill="none" stroke="#161f14" stroke-width="1.3" stroke-opacity="0.7"/>
+                                        <path id="stitchLightLine" d="M 14 1 L 27 22 L 14 43 L 1 22 Z" fill="none" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.25"/>
+                                    </pattern>
+
+                                    <!-- Door Bumper Diamond Pattern -->
+                                    <pattern id="jambDiamondPattern" width="22" height="36" patternUnits="userSpaceOnUse">
+                                        <polygon points="11,2 20,18 11,34 2,18" fill="#ffffff" fill-opacity="0.06"/>
+                                        <path id="jambStitchDarkLine" d="M 11 0 L 22 18 L 11 36 L 0 18 Z" fill="none" stroke="#161f14" stroke-width="1.2" stroke-opacity="0.7"/>
+                                        <path id="jambStitchLightLine" d="M 11 1 L 21 18 L 11 35 L 1 18 Z" fill="none" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.25"/>
+                                    </pattern>
+                                </defs>
+
+                                <!-- Lobby Wall & Floor Background -->
+                                <rect x="0" y="0" width="620" height="440" fill="#e7e5e4"/>
+                                <polygon points="0,395 620,395 620,440 0,440" fill="#d6d3d1"/>
+
+                                <!-- Stainless Steel Elevator Door Header -->
+                                <rect x="82" y="18" width="456" height="34" fill="#334155" stroke="#1e293b" stroke-width="1.5"/>
+
+                                <!-- Ceiling & Recessed LED Light Strips -->
+                                <polygon points="115,52 505,52 435,96 185,96" fill="#1e293b"/>
+                                <polygon points="122,55 156,55 198,96 185,96" fill="#ffffff" opacity="0.92"/>
+                                <polygon points="498,55 464,55 422,96 435,96" fill="#ffffff" opacity="0.92"/>
+
+                                <!-- LEFT QUILTED WALL PANEL -->
+                                <polygon points="115,52 185,96 185,326 115,395" fill="url(#wallFabricGrad)"/>
+                                <polygon points="115,52 185,96 185,326 115,395" fill="url(#cabinDiamondPattern)"/>
+                                <line x1="115" y1="52" x2="185" y2="96" stroke="#cbd5e1" stroke-width="2" opacity="0.75"/>
+                                <line x1="185" y1="96" x2="185" y2="326" stroke="#cbd5e1" stroke-width="2" opacity="0.8"/>
+
+                                <!-- Cut-out Window for Top-Left Monitor -->
+                                <polygon points="126,104 162,118 162,154 126,144" fill="#0f172a" stroke="#e2e8f0" stroke-width="2"/>
+                                <polygon points="129,108 159,120 159,150 129,141" fill="#38bdf8" opacity="0.5"/>
+                                <text x="132" y="138" fill="#ffffff" font-size="6.5" font-family="monospace">MONITOR</text>
+
+                                <!-- Left Stainless Steel Handrail (through Velcro wrap slot) -->
+                                <line x1="120" y1="286" x2="182" y2="246" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
+                                <line x1="120" y1="288" x2="182" y2="248" stroke="#475569" stroke-width="1.5"/>
+
+                                <!-- RIGHT QUILTED WALL PANEL -->
+                                <polygon points="505,52 435,96 435,326 505,395" fill="url(#wallFabricGrad)"/>
+                                <polygon points="505,52 435,96 435,326 505,395" fill="url(#cabinDiamondPattern)"/>
+                                <line x1="505" y1="52" x2="435" y2="96" stroke="#cbd5e1" stroke-width="2" opacity="0.75"/>
+                                <line x1="435" y1="96" x2="435" y2="326" stroke="#cbd5e1" stroke-width="2" opacity="0.8"/>
+
+                                <!-- Right Stainless Steel Handrail -->
+                                <line x1="500" y1="286" x2="438" y2="246" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
+                                <line x1="500" y1="288" x2="438" y2="248" stroke="#475569" stroke-width="1.5"/>
+
+                                <!-- BACK MIRROR PROTECTIVE PANEL -->
+                                <rect x="185" y="96" width="250" height="230" fill="url(#backFabricGrad)"/>
+                                <rect x="185" y="96" width="250" height="230" fill="url(#cabinDiamondPattern)"/>
+                                <rect x="185" y="96" width="250" height="6" fill="#0f172a" opacity="0.4"/>
+
+                                <!-- Mirror Warning Label ("ფრთხილად სარკეა") -->
+                                <rect x="242" y="158" width="136" height="34" rx="5" fill="#0f172a" fill-opacity="0.72" stroke="#e2e8f0" stroke-width="1.2"/>
+                                <text x="310" y="173" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif">ფრთხილად სარკეა</text>
+                                <text x="310" y="186" text-anchor="middle" fill="#cbd5e1" font-size="7.5" font-family="monospace" letter-spacing="0.8">CAUTION: MIRROR</text>
+
+                                <!-- Back Wall Handrail -->
+                                <line x1="192" y1="244" x2="428" y2="244" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round"/>
+                                <line x1="192" y1="246" x2="428" y2="246" stroke="#475569" stroke-width="1.5"/>
+
+                                <!-- Embroidered WasteMagic AI Patch on Lower Right -->
+                                <g transform="translate(340, 272)">
+                                    <rect x="0" y="0" width="84" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+                                    <path d="M 38 13 C 33 7, 25 6, 20 10 C 16 14, 16 21, 21 25 C 24 27, 26 19, 29 19 C 31 19, 33 27, 36 25 C 40 22, 45 12, 50 9 C 55 6, 62 10, 62 17 C 62 24, 55 28, 49 25" 
+                                          stroke="#265c36" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                                    <text x="42" y="34" text-anchor="middle" font-size="7.5" font-weight="800" font-family="monospace" fill="#1e467a">WasteMagic AI</text>
+                                </g>
+
+                                <!-- City Tower Marble Floor -->
+                                <polygon points="115,395 185,326 435,326 505,395" fill="#1f2937" stroke="#475569" stroke-width="1"/>
+                                <text x="392" y="384" fill="#eab308" font-size="12" font-weight="bold" font-family="sans-serif" transform="skewX(-16)" opacity="0.9">City Tower</text>
+
+                                <!-- OUTER DOOR FRAME BUMPERS (LEFT & RIGHT) -->
+                                <rect x="103" y="52" width="12" height="343" fill="#64748b"/>
+                                <rect x="505" y="52" width="12" height="343" fill="#64748b"/>
+
+                                <rect x="64" y="48" width="39" height="350" rx="5" fill="url(#jambFabricGrad)" stroke="#cbd5e1" stroke-width="1.5"/>
+                                <rect x="64" y="48" width="39" height="350" rx="5" fill="url(#jambDiamondPattern)"/>
+
+                                <rect x="517" y="48" width="39" height="350" rx="5" fill="url(#jambFabricGrad)" stroke="#cbd5e1" stroke-width="1.5"/>
+                                <rect x="517" y="48" width="39" height="350" rx="5" fill="url(#jambDiamondPattern)"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Active Fabric Swatch Card & Material Specs Below Cabin -->
+                    <div id="active-swatch-detail" class="rounded-2xl border-2 border-[#265c36] bg-emerald-50/40 p-3.5 sm:p-4 transition-all">
+                        <div class="flex items-center gap-3.5">
+                            <!-- Quilted Texture Swatch Box -->
+                            <div id="swatch-texture-preview" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl flex-shrink-0 border border-black/20 shadow-sm overflow-hidden" style="background: linear-gradient(135deg, #2e3d2a 0%, #475c41 50%, #293625 100%);">
+                                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <pattern id="swatchDetailPattern" width="18" height="28" patternUnits="userSpaceOnUse">
+                                            <path d="M 9 0 L 18 14 L 9 28 L 0 14 Z" fill="none" stroke="#000000" stroke-width="1.1" stroke-opacity="0.6"/>
+                                            <path d="M 9 1 L 17 14 L 9 27 L 1 14 Z" fill="none" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.28"/>
+                                        </pattern>
+                                    </defs>
+                                    <rect width="100%" height="100%" fill="url(#swatchDetailPattern)"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 id="swatch-title" class="text-sm sm:text-base font-bold text-slate-900">
+                                        მუქი მწვანე — Dark Olive Green
+                                    </h3>
+                                    <span id="swatch-hex" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">
+                                        #3D4F38
+                                    </span>
+                                </div>
+                                <p id="swatch-desc" class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                    მეორადი სამრეწველო ტექსტილი რომბისებრი დალიანდაგებით, 15მმ დარტყმაგამძლე შიგთავსითა და წყალგაუმტარი ზედაპირით.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- RIGHT / BOTTOM: TECHNICAL MOUNTING SCHEME (ZERO DRILLING)     -->
+            <!-- ============================================================= -->
+            <section class="md:col-span-6 p-4 sm:p-6 lg:p-8 bg-slate-50/60 flex flex-col justify-between min-w-0">
+                <div>
+                    <div class="mb-4">
+                        <span class="inline-block text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-md border border-emerald-200">
+                            02 / სამონტაჟო ტექნიკური სქემა
+                        </span>
+                        <h2 class="text-base sm:text-xl font-bold text-slate-900 mt-2">
+                            კედლის გახვრეტის გარეშე მონტაჟი (Zero-Drilling)
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            დააჭირეთ თითოეულ კვანძს დეტალური საინჟინრო გადაწყვეტის სანახავად:
+                        </p>
+                    </div>
+
+                    <!-- Interactive Technical Mounting Cards (min-h-[44px] touch targets) -->
+                    <div class="space-y-3" id="mounting-cards-list">
+                        
+                        <!-- Card 1: Ceiling J-Hooks -->
+                        <div id="mount-card-1" role="button" tabindex="0" onclick="selectMountCard(1)" class="callout-card is-active bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-slate-200 shadow-sm">
+                            <div class="flex items-start gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center flex-shrink-0">
+                                    <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+                                        <rect x="4" y="4" width="24" height="5" rx="1" fill="#334155"/>
+                                        <rect x="6" y="11" width="4" height="17" rx="1" fill="#94a3b8"/>
+                                        <path d="M 10 9 H 16 C 18 9 19 10 19 12 V 22 C 19 24 17 25 15 25 C 13 25 12 24 12 22" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-5 h-5 rounded-full bg-[#265c36] text-white text-[11px] font-bold flex items-center justify-center flex-shrink-0">1</span>
+                                        <h3 class="text-xs sm:text-sm font-bold text-slate-900">ჭერის J-კაუჭები (Ceiling J-Hooks)</h3>
+                                    </div>
+                                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                        თხელი უჟანგავი ფოლადის J-კაუჭები ეკიდება შეკიდული LED განათების ჩარჩოსა და კედლის პანელს შორის არსებულ ღრეჩოში — <strong>კაბინის გახვრეტის გარეშე</strong>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Neodymium Magnets / 3M VHB Velcro -->
+                        <div id="mount-card-2" role="button" tabindex="0" onclick="selectMountCard(2)" class="callout-card bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-slate-200 shadow-sm">
+                            <div class="flex items-start gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center flex-shrink-0">
+                                    <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+                                        <path d="M 8 8 V 18 C 8 22.4 11.6 26 16 26 C 20.4 26 24 22.4 24 18 V 8" stroke="#1e467a" stroke-width="4" stroke-linecap="round"/>
+                                        <rect x="6" y="6" width="4" height="4" fill="#ef4444"/>
+                                        <rect x="22" y="6" width="4" height="4" fill="#3b82f6"/>
+                                        <line x1="12" y1="4" x2="20" y2="4" stroke="#059669" stroke-width="2" stroke-dasharray="2 2"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-5 h-5 rounded-full bg-[#1e467a] text-white text-[11px] font-bold flex items-center justify-center flex-shrink-0">2</span>
+                                        <h3 class="text-xs sm:text-sm font-bold text-slate-900">ნეოდიმის მაგნიტები / 3M VHB ფხრიწი</h3>
+                                    </div>
+                                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                        <strong>AISI 304/430</strong> უჟანგავი ფოლადის ზედაპირის ტესტირების მიხედვით ზედა პერიმეტრზე ჩაკერილი N52 მაგნიტები და 3M სამრეწველო ფხრიწი (არ ტოვებს წებოს კვალს).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Handrail & Monitor Cutouts -->
+                        <div id="mount-card-3" role="button" tabindex="0" onclick="selectMountCard(3)" class="callout-card bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-slate-200 shadow-sm">
+                            <div class="flex items-start gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center flex-shrink-0">
+                                    <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+                                        <rect x="5" y="5" width="22" height="22" rx="3" stroke="#059669" stroke-width="2" stroke-dasharray="3 2"/>
+                                        <rect x="9" y="8" width="14" height="7" rx="1.5" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+                                        <line x1="7" y1="21" x2="25" y2="21" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-5 h-5 rounded-full bg-amber-600 text-white text-[11px] font-bold flex items-center justify-center flex-shrink-0">3</span>
+                                        <h3 class="text-xs sm:text-sm font-bold text-slate-900">სახელურებისა და მონიტორის ჭრილები</h3>
+                                    </div>
+                                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                        ზუსტი ფხრიწიანი ჭრილები ჰორიზონტალური მოაჯირებისთვის (სახელურების მოხსნის გარეშე) და ღია ფანჯარა ზედა მარცხენა საინფორმაციო ეკრანისთვის.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Outer Frame Bumpers & Mirror Protection -->
+                        <div id="mount-card-4" role="button" tabindex="0" onclick="selectMountCard(4)" class="callout-card bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-slate-200 shadow-sm">
+                            <div class="flex items-start gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center flex-shrink-0">
+                                    <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+                                        <path d="M 7 25 V 7 H 25" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <rect x="11" y="11" width="14" height="14" rx="3" fill="#265c36" fill-opacity="0.2" stroke="#265c36" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-5 h-5 rounded-full bg-slate-800 text-white text-[11px] font-bold flex items-center justify-center flex-shrink-0">4</span>
+                                        <h3 class="text-xs sm:text-sm font-bold text-slate-900">გარე ჩარჩოს ბამპერები და სარკის დაცვა</h3>
+                                    </div>
+                                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                        კარის პერიმეტრის რბილი დამცავი პადები (ავეჯის შეტანისას ჩარჩოს დასაცავად) და ორმაგი სისქის სინთეფონი უკანა სარკის კედელზე წარწერით <strong>„ფრთხილად სარკეა“</strong>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Summary Spec Bar -->
+                <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                    <span>შემავსებელი: <strong>15მმ მაღალი სიმკვრივის სინთეფონი</strong></span>
+                    <span>მონტაჟის დრო: <strong>~10 წუთი</strong></span>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- 4. 3-STAGE WORKFLOW TIMELINE (შესასრულებელი სამუშაო პროცესი)       -->
+        <!-- ================================================================= -->
+        <section class="border-t border-slate-200 bg-gradient-to-b from-slate-50 to-white p-4 sm:p-6 lg:p-8">
+            <div class="mb-5">
+                <span class="inline-block text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-md border border-emerald-200">
+                    03 / შესასრულებელი სამუშაო პროცესი
+                </span>
+                <h2 class="text-lg sm:text-2xl font-bold text-slate-900 mt-2">
+                    პროექტის განხორციელების 3 ეტაპი
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                    სრული საინჟინრო და საწარმოო ციკლი აზომვიდან საბოლოო მონტაჟამდე
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+                
+                <!-- STAGE 1: PRE-PRODUCTION -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#1e467a]"></div>
+                    <div class="flex items-center justify-between mb-2.5">
+                        <span class="text-xs font-mono font-bold uppercase text-[#1e467a] bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200">
+                            ეტაპი 1 • Pre-Production
+                        </span>
+                        <span class="text-xs font-mono font-extrabold text-slate-300">01</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mb-3">პრე-პროდაქშენი</h3>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                        <li class="flex items-start gap-2">
+                            <span class="text-[#1e467a] font-bold">✓</span>
+                            <span>აზომვითი სამუშაოები ადგილზე</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-[#1e467a] font-bold">✓</span>
+                            <span>მაგნიტის და ზედაპირის ტესტირება (<strong>AISI 304 / AISI 430</strong>)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-[#1e467a] font-bold">✓</span>
+                            <span>ტექნიკური ნახაზის მომზადება</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-[#1e467a] font-bold">✓</span>
+                            <span>ნედლეულის ბორდის შეთანხმება (3 ფერი)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-[#1e467a] font-bold">✓</span>
+                            <span>კონსტრუქციის მულაჟის ტესტირება და ლოჯისტიკა</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- STAGE 2: PRODUCTION -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#265c36]"></div>
+                    <div class="flex items-center justify-between mb-2.5">
+                        <span class="text-xs font-mono font-bold uppercase text-[#265c36] bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+                            ეტაპი 2 • Production
+                        </span>
+                        <span class="text-xs font-mono font-extrabold text-slate-300">02</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mb-3">წარმოება</h3>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                        <li class="flex items-start gap-2">
+                            <span class="text-[#265c36] font-bold">✓</span>
+                            <span>3D თარგის აგება კაბინის ზუსტი პარამეტრებით</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-[#265c36] font-bold">✓</span>
+                            <span><strong>გერბერის (Gerber)</strong> სისტემით თარგების დამუშავება, ხაზვა და ჭრა</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-[#265c36] font-bold">✓</span>
+                            <span>დალიანდაგებული (გამოკერილი) პანელების კერვა</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-[#265c36] font-bold">✓</span>
+                            <span>მაგნიტების, ლუვერსებისა და ფხრიწების ჩამონტაჟება</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- STAGE 3: POST-PRODUCTION -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-amber-500"></div>
+                    <div class="flex items-center justify-between mb-2.5">
+                        <span class="text-xs font-mono font-bold uppercase text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">
+                            ეტაპი 3 • Post-Production
+                        </span>
+                        <span class="text-xs font-mono font-extrabold text-slate-300">03</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mb-3">პოსტ-პროდაქშენი</h3>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                        <li class="flex items-start gap-2">
+                            <span class="text-amber-600 font-bold">✓</span>
+                            <span>ფიტინგი (ადგილზე მორგება)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-amber-600 font-bold">✓</span>
+                            <span>სრული მონტაჟი კაბინასა და გარე ჩარჩოზე</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-amber-600 font-bold">✓</span>
+                            <span>საბოლოო ჩაბარება და ლოჯისტიკა</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Vanilla JavaScript at bottom of body for instant, reliable click/tap handling -->
+    <script>
+        const COVER_THEMES = {
+            green: {
+                label: 'მუქი მწვანე (Dark Olive Green)',
+                code: '#3D4F38 • UPCYCLED QUILT',
+                hex: '#3D4F38',
+                swatchTitle: 'მუქი მწვანე — Dark Olive Green',
+                swatchDesc: 'მეორადი სამრეწველო ტექსტილი რომბისებრი დალიანდაგებით, 15მმ დარტყმაგამძლე შიგთავსითა და წყალგაუმტარი ზედაპირით.',
+                dotColor: '#3d4f38',
+                wallStops: ['#2e3d2a', '#475c41', '#293625'],
+                backStops: ['#354630', '#4a6044', '#2b3927'],
+                jambStops: ['#2b3827', '#4f6649', '#253121'],
+                stitchDark: '#161f14',
+                stitchLight: '#ffffff',
+                swatchGrad: 'linear-gradient(135deg, #2e3d2a 0%, #475c41 50%, #293625 100%)',
+                borderClass: 'border-[#265c36] bg-emerald-50/40'
+            },
+            black: {
+                label: 'მუქი შავი (Matte Charcoal Black)',
+                code: '#1E2226 • MATTE CHARCOAL',
+                hex: '#1E2226',
+                swatchTitle: 'მუქი შავი — Matte Charcoal Black',
+                swatchDesc: 'მუქი გრაფიტისფერ-შავი დალიანდაგებული საფარი, იდეალურად ერწყმის ლიფტის შავ მარმარილოს იატაკსა და უჟანგავ ფოლადს.',
+                dotColor: '#1e2226',
+                wallStops: ['#16191c', '#2b3036', '#121417'],
+                backStops: ['#1a1e22', '#31363d', '#14171a'],
+                jambStops: ['#15181b', '#343a42', '#101214'],
+                stitchDark: '#000000',
+                stitchLight: '#cbd5e1',
+                swatchGrad: 'linear-gradient(135deg, #16191c 0%, #2b3036 50%, #121417 100%)',
+                borderClass: 'border-slate-800 bg-slate-100/70'
+            },
+            gold: {
+                label: 'ოქროსფერი / შამპანური (Warm Gold / Champagne)',
+                code: '#B5945B • CITY TOWER GOLD',
+                hex: '#B5945B',
+                swatchTitle: 'ოქროსფერი / შამპანური — Warm Gold / Champagne',
+                swatchDesc: 'თბილი ოქროსფერ-შამპანურისფერი ტექსტილი, რომელიც ეხამება იატაკის „City Tower“ ოქროსფერ წარწერასა და თბილ განათებას.',
+                dotColor: '#b5945b',
+                wallStops: ['#8a6e3e', '#bfa065', '#785f34'],
+                backStops: ['#947744', '#c7a86d', '#806638'],
+                jambStops: ['#856a3b', '#cca96c', '#735b31'],
+                stitchDark: '#4a391b',
+                stitchLight: '#fef9c3',
+                swatchGrad: 'linear-gradient(135deg, #8a6e3e 0%, #bfa065 50%, #785f34 100%)',
+                borderClass: 'border-amber-600 bg-amber-50/50'
+            }
+        };
+
+        function selectCoverColor(colorKey) {
+            const theme = COVER_THEMES[colorKey];
+            if (!theme) return;
+
+            // Update SVG Gradients
+            document.getElementById('wallStop1').setAttribute('stop-color', theme.wallStops[0]);
+            document.getElementById('wallStop2').setAttribute('stop-color', theme.wallStops[1]);
+            document.getElementById('wallStop3').setAttribute('stop-color', theme.wallStops[2]);
+
+            document.getElementById('backStop1').setAttribute('stop-color', theme.backStops[0]);
+            document.getElementById('backStop2').setAttribute('stop-color', theme.backStops[1]);
+            document.getElementById('backStop3').setAttribute('stop-color', theme.backStops[2]);
+
+            document.getElementById('jambStop1').setAttribute('stop-color', theme.jambStops[0]);
+            document.getElementById('jambStop2').setAttribute('stop-color', theme.jambStops[1]);
+            document.getElementById('jambStop3').setAttribute('stop-color', theme.jambStops[2]);
+
+            // Update Stitch Lines
+            document.getElementById('stitchDarkLine').setAttribute('stroke', theme.stitchDark);
+            document.getElementById('stitchLightLine').setAttribute('stroke', theme.stitchLight);
+            document.getElementById('jambStitchDarkLine').setAttribute('stroke', theme.stitchDark);
+            document.getElementById('jambStitchLightLine').setAttribute('stroke', theme.stitchLight);
+
+            // Update Header Bar Labels
+            document.getElementById('active-color-dot').style.backgroundColor = theme.dotColor;
+            document.getElementById('active-color-label').textContent = theme.label;
+            document.getElementById('active-color-code').textContent = theme.code;
+
+            // Update Swatch Detail Card Below Cabin
+            const detailCard = document.getElementById('active-swatch-detail');
+            detailCard.className = `rounded-2xl border-2 p-3.5 sm:p-4 transition-all ${theme.borderClass}`;
+            document.getElementById('swatch-texture-preview').style.background = theme.swatchGrad;
+            document.getElementById('swatch-title').textContent = theme.swatchTitle;
+            document.getElementById('swatch-hex').textContent = theme.hex;
+            document.getElementById('swatch-desc').textContent = theme.swatchDesc;
+
+            // Update Button Active Styles
+            ['green', 'black', 'gold'].forEach(key => {
+                const btn = document.getElementById(`color-btn-${key}`);
+                if (key === colorKey) {
+                    btn.className = 'min-h-[48px] flex flex-col sm:flex-row items-center justify-center gap-1.5 px-2 py-2 rounded-xl text-xs font-bold border-2 border-[#265c36] bg-emerald-50 text-slate-900 shadow-sm transition-all';
+                } else {
+                    btn.className = 'min-h-[48px] flex flex-col sm:flex-row items-center justify-center gap-1.5 px-2 py-2 rounded-xl text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition-all';
+                }
+            });
+        }
+
+        function selectMountCard(cardIndex) {
+            [1, 2, 3, 4].forEach(idx => {
+                const card = document.getElementById(`mount-card-${idx}`);
+                if (idx === cardIndex) {
+                    card.classList.add('is-active');
+                } else {
+                    card.classList.remove('is-active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+```
